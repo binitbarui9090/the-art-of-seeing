@@ -116,7 +116,7 @@ p + p { margin-top: 0.9em; }
 .live, .scene-wrap {
   --fw: clamp(14px, 2.1vw, 30px);
   border: var(--fw) solid #8a6420;
-  border-image: url("./assets/img/frame.svg") 40 / var(--fw) round;
+  border-image: url("./assets/img/frame.svg") 40 / var(--fw) stretch;
 }
 .chapter .live, .wall .live, .step .live { --fw: clamp(11px, 1.4vw, 20px); }
 
@@ -126,6 +126,15 @@ p + p { margin-top: 0.9em; }
   padding: 18px var(--gut); font: 800 15px var(--sans); color: var(--ink);
 }
 .nav__mark { text-decoration: none; }
+/* on phones, a soft shade behind the bar so it never sits on top of the text */
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 -22px; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(12, 6, 10, 0.55), rgba(12, 6, 10, 0.32) 60%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+@media (max-width: 900px) { .nav::before { opacity: 1; } .menu-open .nav::before { opacity: 0; } }
 .nav__toggle { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 10px 0; }
 .nav__progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); z-index: 41; }
 /* the menu opens as a circle of dark red spreading from the button, then the

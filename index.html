@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Art of Seeing</title>
+  <meta name="claude:search" content="The portfolio website of artist Binit Barui: one continuous red page, like a collage of prints laid on a table, threaded by a single yellow brushstroke that paints itself as you scroll. Giant titles are filled with Van Gogh's swirling Starry Night sky, with yellow script and black capitals. It covers his philosophy of seeing, a personal reading of Vincent van Gogh, selected works, collection, process, about and contact." />
+  <meta name="description" content="The Art of Seeing: the portfolio of artist Binit Barui, on perception, emotion and Vincent van Gogh." />
+  <meta name="theme-color" content="#a3271d" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#a3271d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Italiana&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- page transition: swirling paint spreads over the screen from where you click, then opens again -->
+<canvas class="sky" aria-hidden="true"></canvas>
+<div class="cover" aria-hidden="true"><canvas class="cover__paint"></canvas><p class="cover__label"><span class="cover__no">the art of seeing</span><span class="cover__name">Binit Barui</span></p></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="loupe" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="nav__mark">the art of seeing</a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="menu">menu</button>
+  <span class="nav__progress" aria-hidden="true"></span>
+</header>
+
+<nav class="menu" id="menu" aria-label="Sections">
+  <a href="#intro">Introduction</a>
+  <a href="#philosophy">Philosophy</a>
+  <a href="#vincent">Vincent</a>
+  <a href="#works">Selected works</a>
+  <a href="#collection">Collection</a>
+  <a href="#process">Process</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <p class="menu__foot">look once to recognise, look twice to feel</p>
+</nav>
+
+<main id="top">
+  <!-- one brushstroke runs the whole length of the page and paints itself as you scroll -->
+  <svg class="thread" aria-hidden="true"></svg>
+
+  <!-- ═════ opening ═════ -->
+  <section class="hero" aria-label="The Art of Seeing, by Binit Barui">
+    <p class="cnr" style="--x:3%;--y:14%">look once<br />to recognise</p>
+    <p class="cnr cnr--r" style="--x:97%;--y:14%">colour is<br />a feeling</p>
+    <p class="cnr" style="--x:3%;--y:86%">the night<br />is alive</p>
+    <p class="cnr cnr--r" style="--x:97%;--y:86%">look twice<br />to feel</p>
+    <h1 class="paint hero__title"><span class="row">The art</span><span class="row">of seeing</span></h1>
+    <p class="name hero__script">Binit Barui</p>
+    <p class="note">a portfolio of the<br />way I see the world,<br />after Vincent</p>
+  </section>
+
+  <!-- ═════ introduction ═════ -->
+  <section class="m" id="intro">
+    <div class="txt" style="grid-column: 2 / 7" data-reveal>
+      <h2 class="caps">I make images to understand how I see the world</h2>
+      <p>This is not only a place to show finished work. It is an attempt to show the way of looking that comes before it. I work with printed paintings, a pen, dashed circles and colour-coded sticky notes: yellow for what I see, pink for what I cannot answer, green for what I finally understand.</p>
+      <p>Some of what you'll find here is resolved. Some of it is still searching. Both are part of the same practice.</p>
+    </div>
+    <figure class="print" style="grid-column: 8 / 12; --r: 3deg" data-view>
+      <div class="live"><img src="./src/assets/img/binit-barui.jpg" alt="Portrait of Binit Barui" /></div>
+      <figcaption>Binit Barui, the artist</figcaption>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track">look once to recognise ✶ look twice to feel ✶ look once to recognise ✶ look twice to feel ✶ </div></div>
+
+  <!-- ═════ philosophy ═════ -->
+  <section class="m" id="philosophy">
+    <div class="head" style="grid-column: 1 / -1">
+      <h2 class="paint title">Not only beautiful</h2>
+      <p class="script script--over">a way of seeing</p>
+    </div>
+    <p class="statement" style="grid-column: 3 / 11" data-words>Art isn't only about making something beautiful to look at. It begins in the moment something is noticed, and keeps going in whoever stands in front of it.</p>
+    <div class="pillars" style="grid-column: 1 / -1">
+      <div data-reveal><h3>perception</h3><p>Two people can stand in the same field and see two different fields. What interests me is the part of seeing that belongs to the one who sees.</p></div>
+      <div data-reveal><h3>emotion</h3><p>Colour, line and texture carry feeling before they carry meaning. A painting can feel restless or calm long before you can say why.</p></div>
+      <div data-reveal><h3>interpretation</h3><p>A work changes with every person who brings their own memory and mood to it. I want to leave room for that.</p></div>
+      <div data-reveal><h3>expression</h3><p>Not copying the world, but answering it. Honesty about how something felt to see.</p></div>
+    </div>
+  </section>
+
+  <!-- ═════ vincent ═════ -->
+  <section class="m" id="vincent">
+    <figure class="print print--scene" style="grid-column: 1 / 9; --r: -1deg" data-view data-caption="The Starry Night, 1889">
+      <div class="scene-wrap">
+        <div class="scene">
+          <img class="scene__back" src="./src/assets/img/starry-night.jpg" alt="The Starry Night by Vincent van Gogh, 1889" />
+          <div class="scene__front" aria-hidden="true"><img src="./src/assets/img/starry-night.jpg" alt="" /></div>
+        </div>
+      </div>
+      <figcaption>The Starry Night, 1889</figcaption>
+    </figure>
+    <div class="txt txt--side" style="grid-column: 9 / 13" data-reveal>
+      <p class="script script--small">read rather than retold</p>
+      <h2 class="caps">Vincent van Gogh</h2>
+      <p>This is not a biography. You can find his life story anywhere. These are the things in his work that stopped me: how he used colour, how his brushstrokes move, how he told stories without people, how closely he looked at growing things. And what I think they mean.</p>
+    </div>
+    <figure class="print print--bw" style="grid-column: 7 / 10; --r: 4deg" data-view>
+      <div class="live"><img src="./src/assets/img/self-portrait.jpg" alt="Self-Portrait by Vincent van Gogh, 1887" /></div>
+      <figcaption>Self-Portrait, 1887</figcaption>
+    </figure>
+  </section>
+
+  <!-- four things in his work, side by side -->
+  <section class="m">
+    <div class="chapters" style="grid-column: 1 / -1">
+      <article class="chapter">
+        <figure class="print" style="--r: -2deg" data-view><div class="live"><img src="./src/assets/img/bedroom.jpg" alt="The Bedroom by Vincent van Gogh, 1888" /></div><figcaption>The Bedroom, 1888</figcaption></figure>
+        <p class="whisper">colour</p>
+        <h3 class="caps">Colour as feeling</h3>
+        <p>His early paintings are dark and earthy. After Paris, and especially in Arles, the colour opens up. Colour doesn't have to report what's there. It can tell you how it felt to be there. He wrote to his brother Theo that the colours of his bedroom were meant to suggest rest.</p>
+      </article>
+      <article class="chapter">
+        <figure class="print" style="--r: 1.5deg" data-loupe><div class="live"><img src="./src/assets/img/starry-night.jpg" alt="The Starry Night by Vincent van Gogh, 1889" /></div><figcaption>The Starry Night, 1889 · move over it to look closer</figcaption></figure>
+        <p class="whisper">brushwork</p>
+        <h3 class="caps">The brushstroke as a voice</h3>
+        <p>Up close, his surfaces are all movement: short dashes, thick ridges of paint, strokes that curl and follow the wind. You don't just see the sky, you see the hand that made it. For me this is where expression lives.</p>
+      </article>
+      <article class="chapter">
+        <figure class="print" style="--r: -1deg" data-view><div class="live"><img src="./src/assets/img/wheatfield-crows.jpg" alt="Wheatfield with Crows by Vincent van Gogh, 1890" /></div><figcaption>Wheatfield with Crows, 1890</figcaption></figure>
+        <p class="whisper">story</p>
+        <h3 class="caps">A story without people</h3>
+        <p>Some of his most emotional paintings have no figures at all. In Wheatfield with Crows (1890) the story is in the weather, the low black birds, a path that runs into the field and stops. An empty room, a chair, a pair of shoes can hold as much feeling as a face.</p>
+      </article>
+      <article class="chapter">
+        <figure class="print" style="--r: 2deg" data-view><div class="live"><img src="./src/assets/img/almond-blossom.jpg" alt="Almond Blossom by Vincent van Gogh, 1890" /></div><figcaption>Almond Blossom, 1890</figcaption></figure>
+        <p class="whisper">nature</p>
+        <h3 class="caps">Looked at closely</h3>
+        <p>Irises, almond branches, cypresses like flames. Almond Blossom (1890) was painted to celebrate the birth of his nephew.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- influence -->
+  <section class="m">
+    <div class="head" style="grid-column: 1 / -1">
+      <h2 class="paint title">What he changed</h2>
+      <p class="script script--over">for me</p>
+    </div>
+    <p class="lede" style="grid-column: 3 / 11" data-reveal>I had seen his paintings a hundred times before I really saw one. The day I stopped and stayed with it, I understood that a painting is not a picture of a thing. It is a record of how someone felt while looking at it.</p>
+    <ul class="answers" style="grid-column: 2 / 12">
+      <li data-reveal><h3>in how I use colour</h3><p>He taught me that colour does not have to be true to be honest. A yellow can be loud because the feeling was loud. Now I pick colour for what it says, not only for what it matches.</p></li>
+      <li data-reveal><h3>in how I make marks</h3><p>His strokes never hide. Every one shows where the hand went. It made me stop erasing my circles, notes and second thoughts, and let the working stay on the page.</p></li>
+      <li data-reveal><h3>in what I choose to look at</h3><p>He painted a chair, a pair of boots, a field after rain. He made me trust that the ordinary is worth a long look, and that the small detail is often where the whole story is hiding.</p></li>
+    </ul>
+  </section>
+
+  <!-- ═════ selected works ═════ -->
+  <section class="m" id="works">
+    <div class="head" style="grid-column: 1 / -1">
+      <h2 class="paint title">Selected works</h2>
+      <p class="script script--over">hung first</p>
+    </div>
+    <div class="works" style="grid-column: 1 / -1" data-works></div>
+  </section>
+
+  <!-- ═════ collection ═════ -->
+  <section class="m" id="collection">
+    <div class="head head--row" style="grid-column: 1 / -1">
+      <h2 class="paint title">Collection</h2>
+      <div class="filters" data-filters role="tablist" aria-label="Filter collection"></div>
+    </div>
+    <div class="wall" style="grid-column: 1 / -1" data-collection></div>
+  </section>
+
+  <!-- ═════ process ═════ -->
+  <section class="m" id="process">
+    <div class="head" style="grid-column: 1 / -1">
+      <h2 class="paint title">Process</h2>
+      <p class="script script--over">from a first look</p>
+    </div>
+    <p class="lede" style="grid-column: 3 / 11" data-reveal>From a first look to a reading<span data-process-project></span>.</p>
+    <div class="track" style="grid-column: 1 / -1">
+      <span class="track__line" aria-hidden="true"></span>
+      <ol class="steps" data-process></ol>
+    </div>
+  </section>
+
+  <!-- ═════ about ═════ -->
+  <section class="m" id="about">
+    <figure class="print print--big" style="grid-column: 1 / 6; --r: -2deg" data-view>
+      <div class="live"><img src="./src/assets/img/binit-barui.jpg" alt="Portrait of Binit Barui" /></div>
+      <figcaption>Binit Barui</figcaption>
+    </figure>
+    <div class="txt" style="grid-column: 7 / 13">
+      <h2 class="paint title title--left">Binit Barui</h2>
+      <p class="script script--small">the artist</p>
+      <div data-reveal>
+        <p>I started the way most people do, by looking at paintings without really seeing them. At some point that stopped being enough. I wanted to know why a face felt sad, why a candle was lit in daylight, why two people standing so close could seem so far apart.</p>
+        <p>So I began to read paintings slowly, with a pen in my hand. What began as notes in the margins has become a way of working: circling, questioning, and writing down a reading of my own. Right now I am exploring how much a single image can hold if you stay with it long enough.</p>
+        <p>If you look at my work, look slowly. The questions I could not answer are left on the page on purpose. They are as much a part of seeing as the answers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ contact ═════ -->
+  <section class="contact" id="contact">
+    <p class="cnr" style="--x:3%;--y:12%">for collaborations<br />and commissions</p>
+    <p class="cnr cnr--r" style="--x:97%;--y:12%">or just a<br />conversation</p>
+    <h2 class="paint contact__title"><span class="row">Let's look</span><span class="row">at it together</span></h2>
+    <p class="name contact__script">Binit Barui</p>
+    <a class="email" data-email href="mailto:binitbarui9090@gmail.com">binitbarui9090@gmail.com</a>
+    <ul class="links" data-links></ul>
+    <footer class="footer">
+      <span>The Art of Seeing, Binit Barui</span>
+      <span>thank you for looking slowly</span>
+      <span>Van Gogh paintings: public domain, via Wikimedia Commons</span>
+    </footer>
+  </section>
+</main>
+
+<dialog class="viewer" aria-label="Artwork">
+  <button class="viewer__close" aria-label="Close">close</button>
+  <img class="viewer__img" alt="" />
+  <p class="viewer__cap"></p>
+</dialog>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

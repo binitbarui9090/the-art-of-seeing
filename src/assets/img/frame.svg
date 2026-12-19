@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- An ornate gilded frame for CSS border-image (slice 40). The moulding is drawn as
+       flat concentric bands, light and dark, so it stays carved-looking when the edges
+       stretch; the 40px corners carry the scrollwork. -->
+  <defs>
+    <radialGradient id="gold" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#fbe7a1"/>
+      <stop offset=".5" stop-color="#d9a640"/>
+      <stop offset="1" stop-color="#8a5f17"/>
+    </radialGradient>
+    <g id="corner">
+      <!-- a big C-scroll sweeping round the corner -->
+      <path d="M5 34 C5 15 15 5 34 5" fill="none" stroke="#2a1a04" stroke-width="6" stroke-linecap="round"/>
+      <path d="M5 34 C5 15 15 5 34 5" fill="none" stroke="#f3d27a" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M6.5 33 C6.5 17 17 6.5 33 6.5" fill="none" stroke="#fff3c4" stroke-width="1" stroke-linecap="round"/>
+      <!-- curled ends -->
+      <path d="M34 5 c5 0 7 6 3 7.6 c-3.2 1.3 -5.4 -2 -3.2 -3.8" fill="none" stroke="#2a1a04" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M34 5 c5 0 7 6 3 7.6 c-3.2 1.3 -5.4 -2 -3.2 -3.8" fill="none" stroke="#f3d27a" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M5 34 c0 5 6 7 7.6 3 c1.3 -3.2 -2 -5.4 -3.8 -3.2" fill="none" stroke="#2a1a04" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M5 34 c0 5 6 7 7.6 3 c1.3 -3.2 -2 -5.4 -3.8 -3.2" fill="none" stroke="#f3d27a" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- an acanthus leaf pointing in to the picture -->
+      <path d="M11 11 C17 9 25 13 29 22 C24 25 15 22 11 11Z" fill="url(#gold)" stroke="#2a1a04" stroke-width="1.1"/>
+      <path d="M12.5 12.5 C17 15 22 19 27 22" fill="none" stroke="#5a3d0d" stroke-width=".9"/>
+      <path d="M11 11 C9 17 13 25 22 29 C25 24 22 15 11 11Z" fill="url(#gold)" stroke="#2a1a04" stroke-width="1.1"/>
+      <path d="M12.5 12.5 C15 17 19 22 22 27" fill="none" stroke="#5a3d0d" stroke-width=".9"/>
+      <!-- a rosette at the very corner -->
+      <circle cx="9" cy="9" r="4.4" fill="url(#gold)" stroke="#2a1a04" stroke-width="1.1"/>
+      <circle cx="9" cy="9" r="1.6" fill="#5a3d0d"/>
+    </g>
+  </defs>
+
+  <!-- the moulding, outer edge to inner lip: light faces catch the light, dark ones are grooves -->
+  <rect width="120" height="120" fill="#3a2506"/>
+  <rect x="1.5" y="1.5" width="117" height="117" fill="none" stroke="#e9c467" stroke-width="3"/>
+  <rect x="4.5" y="4.5" width="111" height="111" fill="none" stroke="#a6761f" stroke-width="3"/>
+  <rect x="7" y="7" width="106" height="106" fill="none" stroke="#3a2506" stroke-width="2"/>
+  <rect x="11" y="11" width="98" height="98" fill="none" stroke="#c99636" stroke-width="6"/>
+  <rect x="12.5" y="12.5" width="95" height="95" fill="none" stroke="#f6dc8e" stroke-width="2"/>
+  <rect x="15.5" y="15.5" width="89" height="89" fill="none" stroke="#7d5512" stroke-width="2"/>
+  <!-- a row of carved beads -->
+  <rect x="19.5" y="19.5" width="81" height="81" fill="none" stroke="#3a2506" stroke-width="5"/>
+  <rect x="19.5" y="19.5" width="81" height="81" fill="none" stroke="#e7bf5e" stroke-width="3.2" stroke-dasharray=".1 4.2" stroke-linecap="round"/>
+  <!-- the broad gilt slope down to the picture -->
+  <rect x="25.5" y="25.5" width="69" height="69" fill="none" stroke="#f1d27a" stroke-width="4"/>
+  <rect x="29.5" y="29.5" width="61" height="61" fill="none" stroke="#d4a243" stroke-width="4"/>
+  <rect x="33.5" y="33.5" width="53" height="53" fill="none" stroke="#a87a25" stroke-width="4"/>
+  <rect x="37" y="37" width="46" height="46" fill="none" stroke="#f6dc8e" stroke-width="1.6"/>
+  <rect x="39" y="39" width="42" height="42" fill="none" stroke="#1d1203" stroke-width="2"/>
+
+  <use href="#corner"/>
+  <use href="#corner" transform="translate(120 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 120) scale(1 -1)"/>
+  <use href="#corner" transform="translate(120 120) scale(-1 -1)"/>
+</svg>

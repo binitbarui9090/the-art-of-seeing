@@ -1,0 +1,394 @@
+/* ─────────────────────────────────────────────
+   THE ART OF SEEING — Binit Barui
+   One continuous red page: prints laid on a table, black capitals,
+   yellow script, titles painted with The Starry Night, and one
+   yellow brushstroke that runs through everything.
+   ───────────────────────────────────────────── */
+
+:root {
+  --red: #a3271d;
+  --page: #430f0c;
+  --ink: #f7efe3; /* text is cream: the red ground is already dark */
+  --deep: #5a1610;
+  --paper: #f7efe3;
+  --yellow: #f3b72f;
+  --teal: #3f8f8c;
+  --night-blue: #14306a; /* the deep blue of his night sky */
+  --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --credit: "Italiana", "Didot", "Bodoni 72", serif;
+  --script: "Cormorant Garamond", "Cormorant", Georgia, serif; /* italic: a film title card */
+  --gut: max(4vw, 18px);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
+body {
+  margin: 0; color: var(--ink); background: var(--red);
+  font: 500 17px/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased;
+}
+/* the light falls off towards the edges of the table, everywhere on the page */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(130% 95% at 50% 45%, transparent 45%, rgba(67, 15, 12, 0.6) 100%);
+}
+.grain {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .03  0 0 0 0 .02  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+::selection { background: var(--yellow); color: var(--page); }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+main { position: relative; z-index: 1; }
+
+/* ── type ── */
+.paint {
+  width: fit-content; max-width: 100%;
+  font: 800 clamp(58px, 9.6vw, 176px)/0.86 var(--sans); letter-spacing: -0.04em; text-transform: uppercase;
+}
+.title { margin-inline: auto; text-align: center; }
+.title--left { margin-inline: 0; text-align: left; font-size: clamp(54px, 7.4vw, 130px); }
+.row { display: block; }
+.word { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; }
+.caps { font: 800 clamp(30px, 3.4vw, 54px)/0.98 var(--sans); letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 22px; }
+.script { font: italic 500 clamp(44px, 5.6vw, 96px)/1 var(--script); letter-spacing: -0.01em; color: var(--yellow); text-shadow: 0 3px 18px rgba(60, 0, 0, 0.35); }
+.script--over { position: relative; z-index: 3; text-align: center; margin-top: -0.38em; }
+.script--small { font-size: clamp(32px, 3.4vw, 54px); margin: -0.1em 0 0.3em; }
+.whisper { font: italic 500 clamp(32px, 3vw, 46px)/1 var(--script); color: var(--yellow); margin-bottom: 14px; }
+.lede { font: 600 clamp(20px, 1.8vw, 27px)/1.35 var(--sans); text-align: center; }
+.ph { color: var(--paper); font-style: italic; opacity: 0.72; }
+p + p { margin-top: 0.9em; }
+.hint { font-size: 14px; font-weight: 700; opacity: 0.7; }
+
+/* painted titles: every letter is a window onto the same painting (see main.js) */
+.painted .ch {
+  background-image: url("./assets/img/starry-night.jpg");
+  background-repeat: no-repeat;
+  /* --z zooms the painting around the cursor (--cx, --cy) for the letters nearest it */
+  background-size: calc(var(--bw, 1600px) * var(--z, 1)) auto;
+  background-position:
+    calc(var(--cx, 0px) - var(--z, 1) * (var(--cx, 0px) - var(--bx, 0px)) - var(--ox, 0px))
+    calc(var(--cy, 0px) - var(--z, 1) * (var(--cy, 0px) - var(--by, 0px)) - var(--oy, 0px));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+/* a thin cream outline and a soft dark shadow, so the painted letters stand clear of
+   the red page and of the swirling blue night alike */
+.painted .ch { -webkit-text-stroke: 0.022em rgba(247, 239, 227, 0.92); paint-order: stroke fill; }
+.painted { filter: drop-shadow(0 0.05em 0 rgba(8, 14, 40, 0.55)) drop-shadow(0 0 0.35em rgba(8, 14, 40, 0.45)); }
+
+/* ── the continuous page: moments on one ground, no bands ── */
+.m {
+  position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2vw; row-gap: clamp(28px, 3.4vw, 54px); align-items: center;
+  padding: clamp(44px, 5.5vw, 90px) var(--gut);
+}
+.head { margin-bottom: clamp(10px, 2vw, 30px); }
+.head--row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.head--row .title { margin: 0; }
+.txt p:not(.script):not(.whisper) { max-width: 46ch; }
+.txt--side { align-self: center; }
+
+/* the thread: one brushstroke the length of the page */
+.thread { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.thread path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thread .tip { fill: var(--yellow); filter: drop-shadow(0 0 10px rgba(243, 183, 47, 0.9)); }
+.hero, .m > *, .contact > *, .marquee { position: relative; z-index: 1; }
+
+/* prints laid on the table */
+.print { transform: rotate(var(--r, 0deg)); }
+.print .live { box-shadow: 0 18px 40px -14px rgba(25, 0, 0, 0.6), 0 2px 6px rgba(25, 0, 0, 0.25); }
+.print figcaption { margin-top: 12px; font: 700 14px/1.3 var(--sans); }
+.print--drop { margin-top: clamp(60px, 10vw, 180px); }
+.print--half { margin-top: clamp(20px, 4vw, 70px); }
+.print--bw img { filter: grayscale(1) contrast(1.1); }
+.print--bw { display: none; }
+[data-view] { cursor: zoom-in; }
+.live { position: relative; overflow: hidden; background: var(--page); }
+/* the whole picture, always: frames take the picture's own shape and nothing is cut */
+.live img { width: 100%; height: auto; }
+.live { will-change: transform; }
+/* every painting hangs in an ornate gilded frame: carved scroll corners that keep their
+   shape, a moulding that stretches to fit any picture. The picture inside is untouched. */
+.live, .scene-wrap {
+  --fw: clamp(14px, 2.1vw, 30px);
+  border: var(--fw) solid #8a6420;
+  border-image: url("./assets/img/frame.svg") 40 / var(--fw) round;
+}
+.chapter .live, .wall .live, .step .live { --fw: clamp(11px, 1.4vw, 20px); }
+
+/* ── nav ── */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: space-between; align-items: center;
+  padding: 18px var(--gut); font: 800 15px var(--sans); color: var(--ink);
+}
+.nav__mark { text-decoration: none; }
+.nav__toggle { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 10px 0; }
+.nav__progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); z-index: 41; }
+/* the menu opens as a circle of dark red spreading from the button, then the
+   words rise into place one after another; closing runs it back, quicker */
+.menu {
+  --ease: cubic-bezier(0.77, 0, 0.18, 1);
+  position: fixed; inset: 0; z-index: 35; background: var(--page); color: var(--paper);
+  display: flex; flex-direction: column; justify-content: center; padding: 80px var(--gut) 40px;
+  clip-path: circle(0% at calc(100% - var(--gut) - 20px) 36px); visibility: hidden;
+  transition: clip-path 0.7s var(--ease), visibility 0s linear 0.7s;
+}
+.menu a {
+  position: relative; display: block; width: fit-content; padding: 0 0.5em 0.04em 0;
+  /* hides only above and below, for the rise and the roll; sideways it can move freely */
+  clip-path: inset(0 -100vw 0 -100vw);
+  font: 800 clamp(34px, 6.4vw, 76px)/1.02 var(--sans); letter-spacing: -0.04em; text-transform: uppercase; text-decoration: none;
+  transition: opacity 0.4s ease;
+}
+.menu a .mr { display: inline-block; transform: translateY(110%); opacity: 0; transition: transform 0.35s var(--ease), opacity 0.3s ease; }
+.menu a .mc { position: relative; display: inline-block; }
+.menu a .mc > span { display: block; transition: transform 0.55s cubic-bezier(0.65, 0, 0.2, 1) calc(var(--c) * 0.022s); }
+.menu a .mc > span + span { position: absolute; left: 0; top: 100%; color: var(--yellow); }
+/* the number of the part, in the script, slides in beside the word */
+.menu a .mn {
+  position: absolute; right: 0; top: 0.12em; font: italic 500 0.34em/1 var(--script); letter-spacing: 0; color: var(--yellow);
+  opacity: 0; transform: translateY(60%); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* a yellow brushstroke paints itself under the word */
+.menu a::after {
+  content: ""; position: absolute; left: 0; right: 0.5em; bottom: 0.06em; height: 0.07em; border-radius: 1em;
+  background: var(--yellow); transform: scaleX(0); transform-origin: right; transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.menu a:hover .mc > span, .menu a:focus-visible .mc > span { transform: translateY(-100%); }
+.menu a:hover .mn, .menu a:focus-visible .mn { opacity: 1; transform: none; }
+.menu a:hover::after, .menu a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+/* the other words step back so the one you point at stands forward */
+.menu:has(a:hover) a:not(:hover) { opacity: 0.32; }
+.menu__foot {
+  margin-top: 30px; font: italic 500 clamp(32px, 4vw, 50px) var(--script); color: var(--yellow);
+  opacity: 0; transform: translateY(16px); transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.menu-open .menu { clip-path: circle(150% at calc(100% - var(--gut) - 20px) 36px); visibility: visible; transition: clip-path 1s var(--ease), visibility 0s; }
+.menu-open .menu a .mr {
+  transform: translateY(0); opacity: 1;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.25s + var(--i, 0) * 0.055s),
+              opacity 0.6s ease calc(0.25s + var(--i, 0) * 0.055s);
+}
+.menu-open .menu__foot { opacity: 1; transform: none; transition: opacity 0.8s ease 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s; }
+.nav__toggle { transition: color 0.4s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu-open .menu, .menu a .mr, .menu-open .menu a .mr, .menu a .mc > span, .menu a .mn, .menu a::after, .menu__foot, .menu-open .menu__foot { transition: none; }
+}
+.menu-open .nav { color: var(--paper); }
+
+/* ── opening ── */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; align-content: center; padding: 100px var(--gut); }
+.hero__title { font-size: clamp(70px, 14.5vw, 270px); text-align: center; }
+/* the name, set like the credit on a film poster: fine capitals, wide apart */
+.name {
+  font: 400 clamp(26px, 4.2vw, 78px)/1 var(--credit); text-transform: uppercase; letter-spacing: 0.34em;
+  padding-left: 0.34em; /* balances the space after the last letter */
+  color: var(--yellow); text-shadow: 0 2px 22px rgba(60, 0, 0, 0.45); white-space: nowrap;
+}
+.hero__script { margin-top: 0.55em; }
+.note { position: absolute; right: 10%; top: 22%; font: 700 15px/1.2 var(--sans); color: var(--yellow); text-transform: lowercase; }
+.cnr { position: absolute; left: var(--x); top: var(--y); font: 800 15px/1.15 var(--sans); text-transform: lowercase; white-space: nowrap; }
+.cnr--r { transform: translateX(-100%); text-align: right; }
+
+/* ── marquee ── */
+.marquee { overflow: hidden; padding: 10px 0; }
+.marquee__track {
+  white-space: nowrap; width: max-content; font: 800 clamp(60px, 10vw, 170px)/1 var(--sans);
+  letter-spacing: -0.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgba(247, 239, 227, 0.4);
+}
+
+/* ── philosophy ── */
+.statement { font: 700 clamp(24px, 2.7vw, 42px)/1.15 var(--sans); letter-spacing: -0.025em; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.pillars > div:nth-child(even) { margin-top: clamp(16px, 2vw, 30px); }
+.pillars h3, .answers h3 { font: italic 500 clamp(38px, 3.2vw, 50px)/1 var(--script); color: var(--yellow); margin-bottom: 10px; }
+.pillars p, .answers p { font-size: 16px; }
+.answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+
+/* ── vincent: The Starry Night in two layers ── */
+.scene-wrap { position: relative; box-sizing: content-box; width: calc(100% - 2 * var(--fw)); aspect-ratio: 1600 / 1266; overflow: hidden; box-shadow: 0 24px 50px -16px rgba(25, 0, 0, 0.65); }
+.scene { position: absolute; inset: 0; will-change: transform; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene__front { position: absolute; inset: 0; display: none; }
+@media (min-width: 901px) {
+  .scene__front { display: block; filter: drop-shadow(0 0 12px rgba(5, 10, 30, 0.6)); will-change: transform; transform-origin: 26% 100%; }
+  .scene__front img { clip-path: polygon(19.4% 4.5%, 20.3% 14%, 21.5% 26%, 22.6% 37%, 23.4% 45%, 24% 50%, 26% 57%, 27.8% 63%, 31% 71%, 35.5% 81%, 38.5% 92%, 40% 100%, 12% 100%, 12.5% 85%, 13.5% 65%, 14.8% 45%, 16.2% 33%, 18% 15%); }
+}
+
+/* ── selected works: big prints that tilt up off the table ── */
+.works { display: grid; gap: clamp(90px, 12vw, 200px); perspective: 1400px; }
+.work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2vw; align-items: center; }
+.work__frame { grid-column: 1 / 8; transform-style: preserve-3d; }
+.work__info { grid-column: 9 / 13; }
+/* a soft shadow under the words, so they stay readable over the brightest strokes of the night */
+.work__info, .step, .wall figcaption { text-shadow: 0 1px 2px rgba(8, 14, 40, 0.55), 0 0 18px rgba(8, 14, 40, 0.6); }
+.work:nth-child(even) .work__frame { grid-column: 6 / 13; grid-row: 1; }
+.work:nth-child(even) .work__info { grid-column: 1 / 5; grid-row: 1; }
+.work__frame .empty { aspect-ratio: 4 / 3; }
+/* a finished piece keeps its own shape; tall sheets are kept within the screen's height */
+.work__frame .live { width: fit-content; max-width: 100%; margin-inline: auto; }
+.work__frame .live img { width: auto; max-width: 100%; height: auto; max-height: 82vh; }
+.work__no { font: italic 500 clamp(44px, 4vw, 64px)/1 var(--script); color: var(--yellow); }
+.work h3 { font: 800 clamp(30px, 3.2vw, 52px)/0.98 var(--sans); letter-spacing: -0.03em; text-transform: uppercase; margin: 6px 0 4px; }
+.work__year { font-weight: 700; margin-bottom: 22px; }
+.work dl { margin: 0; display: grid; gap: 14px; }
+.work dt { font: 800 12.5px var(--sans); text-transform: lowercase; opacity: 0.7; }
+.work dd { margin: 0; }
+
+/* an empty frame waiting for a piece: a paper mat with a pencilled window */
+.empty {
+  position: relative; display: grid; place-items: center; background: var(--paper);
+  box-shadow: 0 18px 40px -14px rgba(25, 0, 0, 0.6), 0 2px 6px rgba(25, 0, 0, 0.25);
+  font: italic 500 clamp(30px, 2.6vw, 42px)/1 var(--script); color: var(--red);
+}
+.empty::before { content: ""; position: absolute; inset: 9%; border: 1.5px dashed rgba(163, 39, 29, 0.45); }
+
+/* ── his work, four things side by side ── */
+.chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px); align-items: start; }
+.chapter:nth-child(even) { margin-top: clamp(24px, 4vw, 70px); }
+.chapter .print { margin-bottom: 22px; }
+.chapter .whisper { margin-bottom: 4px; font-size: clamp(30px, 2.4vw, 38px); }
+.chapter .caps { font-size: clamp(22px, 1.9vw, 30px); margin-bottom: 12px; }
+.chapter > p:last-child { font-size: 15.5px; }
+
+/* ── collection: a wall of prints ── */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 700 15px var(--sans); color: var(--ink); background: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 10px 18px; cursor: pointer; text-transform: lowercase; }
+.filters button[aria-selected="true"] { background: var(--paper); color: var(--red); }
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(26px, 3vw, 46px); align-items: start; }
+.wall .print:nth-child(even) { margin-top: 24px; }
+.wall .empty { aspect-ratio: 3 / 4; }
+/* finished pieces keep their own shape, so a whole sheet is seen, not a crop of it */
+.wall figcaption b { display: block; font-size: 16px; }
+
+/* ── process ── */
+.track { position: relative; }
+.track__line { position: absolute; left: 0; right: 0; top: 9px; height: 3px; background: var(--ink); transform-origin: left; border-radius: 3px; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 36px); }
+.step::before { content: ""; display: block; width: 21px; height: 21px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--page); margin-bottom: 22px; }
+.step h3 { font: 800 21px/1.05 var(--sans); text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 10px; }
+.step .live { margin-bottom: 12px; }
+.step p { font-size: 15.5px; }
+
+/* ── about ── */
+.about .txt p { font-size: 18px; }
+
+/* ── contact ── */
+.contact {
+  position: relative; min-height: 86vh; min-height: 86svh; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px var(--gut) 110px;
+}
+.contact__title { font-size: clamp(54px, 9.4vw, 176px); text-align: center; }
+.contact__script { margin-top: 0.5em; font-size: clamp(22px, 3.2vw, 58px); }
+.email {
+  margin-top: clamp(30px, 4vw, 56px); padding: 22px 42px; border: 2px solid var(--ink); border-radius: 50%;
+  font: 800 clamp(17px, 1.9vw, 26px)/1 var(--sans); text-decoration: none; overflow-wrap: anywhere;
+  transition: background 0.3s, color 0.3s;
+}
+.email:hover { background: var(--paper); color: var(--red); }
+.links { display: flex; gap: 22px; margin-top: 24px; font-weight: 700; }
+.footer {
+  position: absolute; left: var(--gut); right: var(--gut); bottom: 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font: 700 13.5px var(--sans);
+}
+
+/* ── viewer ── */
+.viewer {
+  width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 4vh 4vw; border: 0;
+  background: rgba(67, 15, 12, 0.96); color: var(--paper);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+.viewer[open] { display: flex; }
+.viewer::backdrop { background: transparent; }
+.viewer__img { max-width: 100%; max-height: 82vh; object-fit: contain; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+.viewer__cap { font: 700 15px var(--sans); }
+.viewer__close { position: absolute; top: 18px; right: var(--gut); font: 700 15px var(--sans); color: var(--paper); background: none; border: 1.5px solid currentColor; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+
+/* ── page transition cover ── */
+.cover {
+  position: fixed; inset: 0; z-index: 60; overflow: clip; pointer-events: auto;
+  background: #0f1b4a; display: grid; place-items: center;
+  transition: opacity var(--ms, 1s) ease;
+}
+.cover[hidden] { display: none; }
+.cover.is-paint { background: none; }
+.cover:not(.is-paint).is-in { opacity: 0; }   /* without WebGL: a plain fade */
+.cover__paint { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the name of where you are going, set like a title card. Hidden until the fonts
+   have loaded, so it never shows in a stand-in font and then jumps */
+.cover__label {
+  position: relative; display: grid; justify-items: center; gap: 0.5em; text-align: center; padding: 0 var(--gut);
+  opacity: 0;
+}
+.cover__no { font: italic 500 clamp(22px, 2.4vw, 34px)/1 var(--script); color: var(--yellow); }
+.cover__name {
+  font: 400 clamp(30px, 5.6vw, 92px)/1 var(--credit); text-transform: uppercase; letter-spacing: 0.24em; padding-left: 0.24em;
+  color: var(--paper); text-shadow: 0 0 40px rgba(10, 20, 60, 0.9);
+}
+/* first visit: the letters drift together out of a blur, like a film's opening credit */
+.cover.is-ready .cover__label { animation: card-open 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.cover.is-ready .cover__name { animation: name-open 2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.cover.is-ready .cover__no { animation: card-open 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+/* jumping: the card arrives once the paint has half covered the screen */
+.cover.is-out .cover__label { animation: card-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--ms) * 0.5) both; }
+/* opening: it lifts away softly as the paint parts */
+.cover.is-in .cover__label { animation: card-out 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes card-open { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+@keyframes name-open { from { letter-spacing: 0.6em; padding-left: 0.6em; } to { letter-spacing: 0.24em; padding-left: 0.24em; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes card-out { from { opacity: 1; transform: none; filter: blur(0); } to { opacity: 0; transform: translateY(-16px) scale(1.04); filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { .cover { display: none; } }
+
+/* ── loupe ── */
+.loupe {
+  position: fixed; left: 0; top: 0; z-index: 50; width: 190px; height: 190px; border-radius: 50%;
+  border: 3px solid var(--yellow); background-repeat: no-repeat; pointer-events: none;
+  box-shadow: 0 12px 40px rgba(25, 0, 0, 0.55); opacity: 0; transition: opacity 0.2s;
+}
+.loupe.on { opacity: 1; }
+[data-loupe] { cursor: zoom-in; }
+
+/* ── smaller screens ── */
+@media (max-width: 900px) {
+  body { font-size: 16px; }
+  .m { grid-template-columns: minmax(0, 1fr); }
+  .m > * { grid-column: 1 / -1 !important; }
+  .print { transform: rotate(calc(var(--r, 0deg) * 0.5)); }
+  .print--drop, .print--half { margin-top: 0; }
+  .print--bw { margin-top: 0; width: 60%; justify-self: end; }
+  .pillars, .answers, .wall, .chapters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .works { gap: 80px; }
+  .work { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .work .work__frame, .work .work__info, .work:nth-child(even) .work__frame, .work:nth-child(even) .work__info { grid-column: 1; grid-row: auto; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-left: 44px; }
+  .track__line { left: 9px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; transform-origin: top; }
+  .step { position: relative; }
+  .step::before { position: absolute; left: -44px; top: 0; }
+  .note { right: 6%; top: 18%; }
+  .cnr { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .pillars, .answers, .chapters { grid-template-columns: minmax(0, 1fr); }
+  .pillars > div:nth-child(even), .chapter:nth-child(even) { margin-top: 0; }
+  /* on phones, the chapters and works become a row you swipe through */
+  .chapters {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 4px 18px; margin-inline: -4px;
+    scrollbar-width: none;
+  }
+  .chapters::-webkit-scrollbar { display: none; }
+  .chapter { scroll-snap-align: start; }
+  .hero .cnr:nth-of-type(2), .hero .cnr:nth-of-type(4), .contact .cnr--r { display: none; }
+  .footer { position: static; margin-top: 70px; justify-content: center; }
+  .contact { padding-bottom: 36px; }
+  .email { padding: 18px 26px; }
+}
+
+/* the night that floods the page as you scroll (painted in src/sky.js) */
+.sky {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+}

@@ -27,7 +27,7 @@ const SITE = {
   works: [
     {
       title: "Close, and worlds apart",
-      year: "",
+      year: "2025",
       image: "works/study-echo-and-narcissus.jpg",
       inspiration: "Echo and Narcissus, John William Waterhouse, 1903.",
       concept:
@@ -38,7 +38,7 @@ const SITE = {
     },
     {
       title: "The outline in the shadow",
-      year: "",
+      year: "2025",
       image: "works/study-the-shadow.jpg",
       inspiration: "The Shadow, Edmund Blair Leighton, 1909.",
       concept:
@@ -49,7 +49,7 @@ const SITE = {
     },
     {
       title: "Only two are not looking",
-      year: "",
+      year: "2025",
       image: "works/study-las-meninas.jpg",
       inspiration: "Las Meninas, Diego Velázquez, 1656.",
       concept:
@@ -62,17 +62,17 @@ const SITE = {
 
   /* 05 — ART COLLECTION: everything. `category` builds the filter buttons. */
   collection: [
-    { title: "Close, and worlds apart", medium: "Notes on Waterhouse, Echo and Narcissus (1903)",
+    { title: "Close, and worlds apart", year: "2025", medium: "Notes on Waterhouse, Echo and Narcissus (1903)",
       category: "Study", image: "works/study-echo-and-narcissus.jpg" },
-    { title: "The outline in the shadow", medium: "Notes on Blair Leighton, The Shadow (1909)",
+    { title: "The outline in the shadow", year: "2025", medium: "Notes on Blair Leighton, The Shadow (1909)",
       category: "Study", image: "works/study-the-shadow.jpg" },
-    { title: "Only two are not looking", medium: "Notes on Velázquez, Las Meninas (1656)",
+    { title: "Only two are not looking", year: "2025", medium: "Notes on Velázquez, Las Meninas (1656)",
       category: "Study", image: "works/study-las-meninas.jpg" },
-    { title: "Why the candle?", medium: "Notes on Van Eyck, The Arnolfini Portrait (1434)",
+    { title: "Why the candle?", year: "2025", medium: "Notes on Van Eyck, The Arnolfini Portrait (1434)",
       category: "Study", image: "works/study-the-arnolfini-portrait.jpg" },
-    { title: "Five minutes before", medium: "Notes on Waterhouse, Ophelia (1894)",
+    { title: "Five minutes before", year: "2025", medium: "Notes on Waterhouse, Ophelia (1894)",
       category: "Study", image: "works/study-ophelia.jpg" },
-    { title: "Not worthy enough", medium: "Notes on Van Gogh, The Starry Night (1889)",
+    { title: "Not worthy enough", year: "2025", medium: "Notes on Van Gogh, The Starry Night (1889)",
       category: "Study", image: "works/study-the-starry-night.jpg" },
   ],
 

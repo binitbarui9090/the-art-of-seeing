@@ -2,7 +2,7 @@
 
 A portfolio site built as one continuous red page, set up as a Vite project.
 
-Live: https://the-art-of-seeing-phi.vercel.app
+Live: https://the-art-of-seeing-phi.vercel.app (every push to `main` deploys automatically on Vercel)
 
 ```bash
 npm install      # once
